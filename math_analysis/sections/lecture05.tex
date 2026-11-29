@@ -1,0 +1,278 @@
+% !TEX root = ../math_analysis.tex
+% =================================================================
+%  sections/lecture05.tex
+%  Лекция 5. Теорема Лебега --- Каратеодори. Продолжение меры
+% =================================================================
+
+\part*{Лекция 5}
+
+\section{Теорема Лебега --- Каратеодори. Продолжение меры}
+
+\subsection{Измеримые множества}
+
+\begin{Statement}{}{порожденная-предмера}
+	Если $\mu$ --- мера на полукольце $\mathcal A$ и $\mu(\varnothing)=0$,
+	то $\mu^*$ --- предмера.
+	% TODO (сверить с лектором): в записи сказано «полумера», а условие
+	% \mu(\varnothing)=0 не выписано.
+\end{Statement}
+
+\begin{Definition}{}{измеримое-множество}
+	Пусть $\gamma$ --- предмера на $X$. Множество $e \subseteq X$ называется
+	\textbf{$\gamma$-измеримым}, если для любого $a \subseteq X$
+	\[
+		\gamma(a) = \gamma(a \cap e) + \gamma(a \setminus e).
+	\]
+	% TODO (сверить с лектором): у первого \gamma справа виден штрих.
+	% В основном равенстве доказательства \gamma записана без штриха.
+	Семейство всех $\gamma$-измеримых множеств обозначим через $\Sigma$.
+\end{Definition}
+
+\begin{Theorem}{Лебега --- Каратеодори}{лебега-каратеодори}
+	\begin{enumerate}
+		\item $\Sigma$ --- $\sigma$-алгебра.
+		\item $\gamma|_{\Sigma}$ --- счётно-аддитивная мера.
+		\item Если $\gamma=\mu^*$, где $\mu$ --- мера на полукольце
+			$\mathcal A$, то $\mathcal A \subseteq \Sigma$,
+			а значит, $\sigma(\mathcal A) \subseteq \Sigma$.
+	\end{enumerate}
+\end{Theorem}
+
+\begin{proof}
+	\textbf{Шаг 1 (пустое множество).} $\varnothing \in \Sigma$,
+	поскольку $\gamma(\varnothing)=0$.
+
+	\medskip
+	\textbf{Шаг 2 (дополнение).} Для $e \in \Sigma$ основное равенство имеет вид
+	\begin{equation}\label{eq:критерий-измеримости}
+		\gamma(a) = \gamma(a \cap e) + \gamma(a \cap e^c).
+	\end{equation}
+	Правая часть симметрична относительно $e$ и $e^c$, поэтому $e^c \in \Sigma$.
+	Как только докажем замкнутость относительно пересечений, получим
+	замкнутость и относительно объединений и разностей
+	\[
+		e_1 \cup e_2 = (e_1^c \cap e_2^c)^c,
+		\qquad e_1 \setminus e_2 = e_1 \cap e_2^c.
+	\]
+
+	\medskip
+	\textbf{Шаг 3 (пересечение).} Пусть $e_1,e_2 \in \Sigma$ и $a \subseteq X$.
+	Применим~\eqref{eq:критерий-измеримости} сперва к $a$ и $e_1$,
+	затем к $a \cap e_1$ и $e_2$. Получаем
+	\[
+		\begin{aligned}
+			\gamma(a) &= \gamma(a \cap e_1) + \gamma(a \cap e_1^c) \\
+			          &= \gamma(a \cap e_1 \cap e_2)
+			           + \gamma(a \cap e_1 \cap e_2^c) + \gamma(a \cap e_1^c).
+		\end{aligned}
+	\]
+	Чтобы доказать измеримость $e_1 \cap e_2$, установим
+	\begin{equation}\label{eq:разбиение-дополнения-пересечения}
+		\gamma\bigl(a \cap (e_1 \cap e_2)^c\bigr)
+		= \gamma(a \cap e_1 \cap e_2^c) + \gamma(a \cap e_1^c).
+	\end{equation}
+	По закону де Моргана $(e_1 \cap e_2)^c = e_1^c \cup e_2^c$. Применим
+	критерий~\eqref{eq:критерий-измеримости} к $a \cap (e_1^c \cup e_2^c)$
+	и $e_1^c$:
+	\[
+		\begin{aligned}
+			a \cap (e_1^c \cup e_2^c) \cap e_1^c &= a \cap e_1^c,\\
+			a \cap (e_1^c \cup e_2^c) \cap e_1 &= a \cap e_1 \cap e_2^c.
+		\end{aligned}
+	\]
+	Отсюда следует~\eqref{eq:разбиение-дополнения-пересечения}, а значит,
+	$e_1 \cap e_2 \in \Sigma$. Таким образом, $\Sigma$ --- алгебра.
+
+	\medskip
+	\textbf{Шаг 4 (усиленная аддитивность).} Пусть $a \subseteq X$,
+	$e_1,e_2 \in \Sigma$ и $e_1 \cap e_2=\varnothing$. Докажем
+	\[
+		\gamma\bigl(a \cap (e_1 \cup e_2)\bigr)
+		= \gamma(a \cap e_1) + \gamma(a \cap e_2).
+	\]
+	В~\eqref{eq:критерий-измеримости} берём $a \cap (e_1 \cup e_2)$
+	в качестве разрезаемого множества и $e_1$ в качестве измеримого:
+	\[
+		\begin{aligned}
+			a \cap (e_1 \cup e_2) \cap e_1 &= a \cap e_1,\\
+			a \cap (e_1 \cup e_2) \cap e_1^c &= a \cap (e_2 \cap e_1^c)
+			= a \cap e_2 \quad (e_1 \cap e_2=\varnothing).
+		\end{aligned}
+	\]
+
+	\medskip
+	\textbf{Шаг 5 (конечные семейства).} По индукции для $a \subseteq X$
+	и попарно непересекающихся $e_1,\ldots,e_n \in \Sigma$ получаем
+	\[
+		\gamma\left(a \cap \bigcup_{k=1}^n e_k\right)
+		= \sum_{k=1}^n \gamma(a \cap e_k).
+	\]
+
+	\medskip
+	\textbf{Шаг 6 (замкнутость относительно счётных объединений).}
+	Для проверки~\eqref{eq:критерий-измеримости} достаточно доказать
+	неравенство $\gamma(a) \geqslant \gamma(a \cap e) + \gamma(a \cap e^c)$.
+	Обратное неравенство следует из счётной полуаддитивности.
+
+	Для алгебры достаточно проверить замкнутость относительно счётных
+	объединений попарно непересекающихся множеств. Пусть $e_k \in \Sigma$
+	попарно не пересекаются, $b = \bigcup_{k=1}^\infty e_k$ и $a \subseteq X$.
+	Применяя~\eqref{eq:критерий-измеримости} к конечному объединению,
+	по усиленной аддитивности и монотонности получаем
+	\[
+		\begin{aligned}
+			\gamma(a)
+			&= \gamma\bigl(a \cap (e_1 \cup \ldots \cup e_n)\bigr)
+			 + \gamma(a \cap e_1^c \cap \ldots \cap e_n^c) \\
+			&\geqslant \sum_{k=1}^n \gamma(a \cap e_k)
+			 + \underbrace{\gamma\left(a \cap \bigcap_{k=1}^\infty e_k^c\right)}
+			              _{\gamma(a \setminus b)}.
+		\end{aligned}
+	\]
+	% TODO (сверить с лектором): в аргументе под фигурной скобкой
+	% буква перед пересечением похожа на c, а в подписи стоит a.
+	Переходим к пределу по~$n$ и применяем счётную полуаддитивность,
+	поскольку $\bigcup_{k=1}^\infty(a \cap e_k) = a \cap b$. Тогда
+	\[
+		\gamma(a) \geqslant \sum_{k=1}^\infty \gamma(a \cap e_k)
+		+ \gamma(a \setminus b)
+		\geqslant \gamma(a \cap b) + \gamma(a \setminus b).
+	\]
+	Значит, $b \in \Sigma$ и $\Sigma$ --- $\sigma$-алгебра.
+
+	\medskip
+	\textbf{Шаг 7 (усиленная счётная аддитивность).}
+	Для попарно непересекающихся $e_k \in \Sigma$ и $a \subseteq X$ докажем
+	\[
+		\gamma\left(a \cap \bigcup_{k=1}^\infty e_k\right)
+		= \sum_{k=1}^\infty \gamma(a \cap e_k).
+	\]
+	Неравенство в сторону $\leqslant$ следует из счётной полуаддитивности.
+	В другую сторону по монотонности и усиленной аддитивности имеем
+	\[
+		\gamma\left(a \cap \bigcup_{k=1}^\infty e_k\right)
+		\geqslant \gamma\left(a \cap \bigcup_{k=1}^n e_k\right)
+		= \sum_{k=1}^n \gamma(a \cap e_k).
+	\]
+	Предельный переход по~$n$:
+	\[
+		\gamma\left(a \cap \bigcup_{k=1}^\infty e_k\right)
+		\geqslant \sum_{k=1}^n \gamma(a \cap e_k) \Rightarrow
+		\gamma\left(a \cap \bigcup_{k=1}^\infty e_k\right)
+		\geqslant \sum_{k=1}^\infty \gamma(a \cap e_k).
+	\]
+	При $a=X$ получаем счётную аддитивность $\gamma|_\Sigma$.
+
+	\medskip
+	\textbf{Шаг 8 (измеримость элементов полукольца).}
+	Пусть $\gamma=\mu^*$, $a \in \mathcal A$ и $E \subseteq X$.
+	Достаточно доказать
+	\[
+		\mu^*(E) \geqslant \mu^*(E \cap a) + \mu^*(E \setminus a).
+	\]
+	Пусть $(c_i)_{i\in\NN}$ --- покрытие $E$ элементами $\mathcal A$.
+	Множества $c_i \cap a$ лежат в $\mathcal A$ и покрывают $E \cap a$.
+	По счётной полуаддитивности и оценке $\mu^* \leqslant \mu$ на $\mathcal A$
+	\[
+		\mu^*(E \cap a) \leqslant \sum_{i=1}^\infty \mu(c_i \cap a).
+	\]
+	Для каждого $i$ разность $d_i = c_i \setminus a$ разложим в объединение
+	попарно непересекающихся $d_i^j \in \mathcal A$, $j=1,\ldots,N_i$.
+	Все $d_i^j$ вместе покрывают $E \setminus a$, поэтому
+	\[
+		\mu^*(E \setminus a)
+		\leqslant \sum_{i=1}^\infty \sum_{j=1}^{N_i} \mu(d_i^j).
+	\]
+	Множество $c_i$ разбито на $c_i \cap a$ и $d_i^j$.
+	Все части принадлежат полукольцу, так что
+	\[
+		\mu(c_i) = \mu(c_i \cap a) + \sum_{j=1}^{N_i} \mu(d_i^j).
+	\]
+	Следовательно,
+	\[
+		\mu^*(E \cap a) + \mu^*(E \setminus a)
+		\leqslant \sum_{i=1}^\infty
+		\left(\mu(c_i \cap a) + \sum_{j=1}^{N_i} \mu(d_i^j)\right) 
+		= \sum_{i=1}^\infty \mu(c_i).
+	\]
+	Берём инфимум по покрытиям $E$ и получаем нужное неравенство.
+	Значит, $\mathcal A \subseteq \Sigma$. Поскольку $\Sigma$ ---
+	$\sigma$-алгебра, она содержит и $\sigma(\mathcal A)$.
+\end{proof}
+
+\subsection{Стандартное продолжение меры}
+
+Пусть $\mu$ --- счётно-аддитивная мера на полукольце $\mathcal A$ над $X$.
+\textbf{Далее подразумеваем счётно-аддитивные меры, если не сказано иначе.}
+Внешняя мера $\mu^*$ совпадает с $\mu$ на $\mathcal A$,
+а $\Sigma \supseteq \mathcal A$.
+
+\begin{Definition}{}{стандартное-продолжение-меры}
+	Ограничение
+	\[
+		\widetilde{\mu} = \left.\mu^*\right|_\Sigma
+	\]
+	называется \textbf{стандартным продолжением меры} $\mu$
+	на $\sigma$-алгебру измеримых подмножеств $\Sigma$.
+\end{Definition}
+
+Тильду обычно опускают.
+
+\subsection{Мера Лебега и борелевские множества}
+
+\begin{Definition}{}{мера-лебега}
+	Стандартное продолжение $n$-мерного объёма $V_n$, заданного
+	на полукольце конечных $n$-мерных параллелепипедов $\mathcal P_n$,
+	называется \textbf{мерой Лебега} и обозначается $\lambda_n$.
+	Соответствующую $\sigma$-алгебру измеримых по Лебегу множеств
+	в $\RR^n$ обозначают $\mathcal L_n$.
+\end{Definition}
+
+По теореме~\ref{thm:лебега-каратеодори} имеем
+$\sigma(\mathcal P_n) \subseteq \mathcal L_n$.
+
+\begin{Definition}{}{борелевская-сигма-алгебра}
+	Пусть $Y$ --- топологическое пространство. \textbf{Борелевская
+	$\sigma$-алгебра} $\mathcal B(Y)$ --- наименьшая $\sigma$-алгебра,
+	содержащая все открытые множества в~$Y$. Множества $b \in \mathcal B(Y)$
+	называются \textbf{борелевскими множествами}.
+\end{Definition}
+
+\begin{Statement}{}{борелевская-сигма-алгебра-в-евклидовом-пространстве}
+	$\sigma(\mathcal P_n)=\mathcal B(\RR^n)$.
+\end{Statement}
+
+% =================================================================
+% РИСУНОК 1
+% =================================================================
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
+		\fill[hlBlue, hlarea] (-0.24,-0.24) rectangle (2.24,2.24);
+		\fill[hlViolet, hlarea] (0,0) rectangle (2,2);
+		\draw[dashed] (-0.24,-0.24) rectangle (2.24,2.24);
+		\draw (0,0) rectangle (2,2);
+	\end{tikzpicture}\qquad
+	\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
+		\fill[hlBlue, hlarea] plot[smooth cycle] coordinates {
+			(0.2,1.3) (0.65,2.55) (1.7,2.7) (2.45,2.5)
+			(3.6,2.7) (4.55,1.85) (4.25,0.65) (3.5,0.2)
+			(2.2,0.38) (1.25,0.15) (0.45,0.55)};
+		\draw plot[smooth cycle] coordinates {
+			(0.2,1.3) (0.65,2.55) (1.7,2.7) (2.45,2.5)
+			(3.6,2.7) (4.55,1.85) (4.25,0.65) (3.5,0.2)
+			(2.2,0.38) (1.25,0.15) (0.45,0.55)};
+		\foreach \xl/\yl/\xr/\yr in {0.8/1.65/1.7/2.28,
+			1.3/0.6/2.1/1.28,2.8/0.57/3.7/1.23}
+		{
+			\fill[hlViolet, hlarea] (\xl,\yl) rectangle (\xr,\yr);
+			\draw (\xl,\yl) rectangle (\xr,\yr);
+		}
+	\end{tikzpicture}
+	\caption{Включение в одну сторону показано слева, обратное включение ---
+		справа.}
+	\label{fig:включения-для-борелевских-множеств}
+\end{figure}
+
+\newpage
+

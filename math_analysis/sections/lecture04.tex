@@ -1,0 +1,363 @@
+% !TEX root = ../math_analysis.tex
+% =================================================================
+%  sections/lecture04.tex
+%  Лекция 4. Сигма-алгебры. Непрерывность и продолжение меры
+% =================================================================
+
+\part*{Лекция 4}
+
+\section{Сигма-алгебры. Непрерывность и продолжение меры}
+
+\subsection{Критерии сигма-алгебры}
+
+\begin{Statement}{}{критерии-сигма-алгебры}
+	Пусть $X$ --- множество и $\mathcal A$ --- алгебра на $X$.
+	Каждое из следующих условий необходимо и достаточно для того, чтобы
+	$\mathcal A$ была $\sigma$-алгеброй.
+	\begin{enumerate}
+		\item Для любой последовательности $e_i \in \mathcal A$
+			выполнено $\bigcup_{i=1}^\infty e_i \in \mathcal A$.
+		\item Для любой последовательности $e_i \in \mathcal A$
+			выполнено $\bigcap_{i=1}^\infty e_i \in \mathcal A$.
+		\item Для любой возрастающей последовательности
+			$e_1 \subseteq e_2 \subseteq \ldots$ множеств из $\mathcal A$
+			выполнено $\bigcup_{i=1}^\infty e_i \in \mathcal A$.
+		\item Для любой убывающей последовательности
+			$e_1 \supseteq e_2 \supseteq \ldots$ множеств из $\mathcal A$
+			выполнено $\bigcap_{i=1}^\infty e_i \in \mathcal A$.
+		\item Для любой последовательности попарно непересекающихся
+			множеств $e_i \in \mathcal A$ выполнено
+			$\bigcup_{i=1}^\infty e_i \in \mathcal A$.
+	\end{enumerate}
+\end{Statement}
+
+\begin{proof}
+	Необходимость всех условий следует из определения $\sigma$-алгебры.
+
+	\medskip
+	\textbf{Шаг 1 (произвольные объединения и пересечения).}
+	Алгебра замкнута относительно дополнений. Поэтому
+	\[
+		\bigcap_{i=1}^\infty e_i = \left(\bigcup_{i=1}^\infty e_i^c\right)^c
+	\]
+	принадлежит $\mathcal A$, если $\mathcal A$ замкнута относительно
+	счётных объединений. Аналогично замкнутость относительно пересечений влечёт
+	замкнутость относительно объединений.
+
+	\medskip
+	\textbf{Шаг 2 (вложенные последовательности).} Для произвольных
+	$e_i \in \mathcal A$ положим $a_j = e_1 \cup \ldots \cup e_j$.
+	Тогда $a_j \in \mathcal A$, $a_j \subseteq a_{j+1}$ и
+	\[
+		\bigcup_{j=1}^\infty a_j = \bigcup_{i=1}^\infty e_i.
+	\]
+	Аналогично, $a_j = e_1 \cap \ldots \cap e_j$ образуют убывающую
+	последовательность с пересечением $\bigcap_{i=1}^\infty e_i$.
+
+	\medskip
+	\textbf{Шаг 3 (непересекающиеся множества).} Если $e_i$ возрастают,
+	положим $a_1 = e_1$ и $a_j = e_j \setminus e_{j-1}$ при $j \geqslant 2$.
+	Множества $a_j \in \mathcal A$ попарно не пересекаются, а
+	\[
+		\bigcup_{j=1}^\infty a_j = \bigcup_{i=1}^\infty e_i.
+	\]
+	Значит, замкнутость относительно счётных объединений непересекающихся
+	множеств даёт замкнутость для возрастающих последовательностей.
+\end{proof}
+
+\subsection{Счётная аддитивность и непрерывность меры}
+
+\subsubsection*{Напоминание}
+
+\begin{Definition}{}{напоминание-о-счётной-аддитивности}
+	Функция $\mu$ называется \textbf{счётно-аддитивной} на системе
+	множеств $\mathcal A$, если для любого $a \in \mathcal A$ и попарно
+	непересекающихся $a_i \in \mathcal A$, $i \in \NN$, выполнено
+	\[
+		a = \bigcup_{i=1}^\infty a_i
+		\quad\Longrightarrow\quad \mu(a) = \sum_{i=1}^\infty \mu(a_i).
+	\]
+\end{Definition}
+
+\begin{Remark}{}{аддитивность-на-сигма-алгебре}
+	Счётное объединение в $\sigma$-алгебре принадлежит ей автоматически.
+	Поэтому условие счётной аддитивности для попарно непересекающихся
+	$a_i \in \mathcal A$ принимает вид
+	\[
+		\mu\left(\bigcup_{i=1}^\infty a_i\right) = \sum_{i=1}^\infty \mu(a_i).
+	\]
+	% TODO (сверить с лектором): верхний предел объединения неразборчив.
+\end{Remark}
+
+\begin{Statement}{}{непрерывность-меры-снизу}
+	Для меры $\mu$ на $\sigma$-алгебре $\mathcal A$ эквивалентны условия.
+	\begin{enumerate}
+		\item $\mu$ счётно-аддитивна.
+		\item Для любой возрастающей последовательности $a_i \in \mathcal A$
+			выполнено
+			\[
+				\mu\left(\bigcup_{i=1}^\infty a_i\right)
+				= \lim_{i\to\infty}\mu(a_i).
+			\]
+	\end{enumerate}
+\end{Statement}
+
+\begin{proof}
+	\textbf{Шаг 1 (из счётной аддитивности).} Пусть $b_i \in \mathcal A$
+	возрастают. Положим $a_1=b_1$ и $a_i=b_i\setminus b_{i-1}$ при
+	$i \geqslant 2$. Тогда по счётной и конечной аддитивности
+	\[
+		\mu\left(\bigcup_{i=1}^\infty b_i\right)
+		= \mu\left(\bigcup_{i=1}^\infty a_i\right)
+		= \sum_{i=1}^\infty \mu(a_i)
+		= \lim_{N\to\infty}\mu\left(\bigcup_{i=1}^N a_i\right)
+		= \lim_{N\to\infty}\mu(b_N).
+	\]
+
+	\medskip
+	\textbf{Шаг 2 (из непрерывности снизу).} Пусть $e_i \in \mathcal A$
+	попарно не пересекаются. Тогда $b_k = \bigcup_{i=1}^k e_i$ образуют
+	возрастающую последовательность, и
+	\[
+		\mu\left(\bigcup_{i=1}^\infty e_i\right)
+		= \mu\left(\bigcup_{k=1}^\infty b_k\right)
+		= \lim_{k\to\infty}\mu(b_k)
+		= \lim_{k\to\infty}\sum_{i=1}^k \mu(e_i)
+		= \sum_{i=1}^\infty \mu(e_i).
+	\]
+\end{proof}
+
+\begin{Statement}{}{непрерывность-меры-сверху}
+	Пусть $\mu$ счётно-аддитивна на $\sigma$-алгебре $\mathcal A$,
+	$c_1 \supseteq c_2 \supseteq \ldots$, $c_i \in \mathcal A$.
+	Если $\mu(c_1)<+\infty$, то
+	\[
+		\mu\left(\bigcap_{i=1}^\infty c_i\right) = \lim_{i\to\infty}\mu(c_i).
+	\]
+\end{Statement}
+
+% \begin{proof}
+% 	Положим $a_i = c_1 \setminus c_i$. Последовательность $a_i$ возрастает,
+% 	поэтому по утверждению~\ref{stmt:непрерывность-меры-снизу}
+% 	\[
+% 		\mu\left(\bigcup_{i=1}^\infty a_i\right) = \lim_{i\to\infty}\mu(a_i).
+% 	\]
+% 	Обозначим $c = \bigcap_{i=1}^\infty c_i$. По конечной аддитивности
+% 	\[
+% 		\mu(c_1) = \mu(a_i) + \mu(c_i),\qquad
+% 		\mu(c_1) = \mu\left(\bigcup_{i=1}^\infty a_i\right) + \mu(c).
+% 	\]
+% 	Вычитая из конечной $\mu(c_1)$, получаем
+% 	\[
+% 		\mu(c) = \mu(c_1) - \lim_{i\to\infty}\mu(a_i)
+% 		       = \lim_{i\to\infty}\mu(c_i).
+% 	\]
+% \end{proof}
+
+\begin{proof}
+	Положим $a_i = c_1 \setminus c_i$. Последовательность $a_i$ возрастает,
+	поэтому по утверждению~\ref{stmt:непрерывность-меры-снизу}
+	\[
+		\mu\left(\bigcup_{i=1}^\infty a_i\right) = \lim_{i\to\infty}\mu(a_i).
+	\]
+	По конечной аддитивности
+	\[
+		\begin{aligned}
+			a_i = c_1 \setminus c_i
+			&\Rightarrow \mu(c_1) = \mu(a_i) + \mu(c_i),\\
+			\bigcup_{i=1}^\infty a_i = c_1 \setminus \bigcap_{i=1}^\infty c_i
+			&\Rightarrow \mu(c_1) = \mu\left(\bigcup_{i=1}^\infty a_i\right)
+			+ \mu\left(\bigcap_{i=1}^\infty c_i\right).
+		\end{aligned}
+	\]
+	Получаем
+	\[
+		\begin{aligned}
+			\mu\left(\bigcap_{i=1}^{\infty} c_i\right)
+			&= \mu(c_1) - \mu\left(\bigcup_{i=1}^{\infty} a_i\right) \\
+			&= \mu(c_1) - \lim_{i\to\infty}\mu(a_i) \\
+			&= \lim_{i\to\infty}\bigl(\mu(c_1) - \mu(a_i)\bigr) \\
+			&= \lim_{i\to\infty}\mu(c_i).
+		\end{aligned}
+	\]
+\end{proof}
+
+\begin{Example}[addon]{}{бесконечное-первое-множество}
+	Для длины и $c_n=[n,+\infty)$ все $\mu(c_n)=+\infty$,
+	а $\bigcap_{n=1}^\infty c_n=\varnothing$ имеет меру ноль.
+\end{Example}
+
+\begin{Statement}{}{критерий-для-конечной-меры}
+	Если $\mu$ --- мера на $\sigma$-алгебре $\mathcal A$ и $\mu(X)<+\infty$,
+	то из непрерывности сверху следует счётная аддитивность $\mu$.
+\end{Statement}
+
+\begin{proof}
+	У возрастающей последовательности $a_i$ дополнения $c_i=X\setminus a_i$
+	убывают. Применим непрерывность сверху к $c_i$ и воспользуемся равенством
+	$\mu(a_i)=\mu(X)-\mu(c_i)$. Получаем непрерывность снизу, которая
+	влечёт счётную аддитивность по утверждению~\ref{stmt:непрерывность-меры-снизу}.
+\end{proof}
+
+% TODO (сверить с лектором): в записи есть помета «Упр» без условия.
+
+\subsection{Продолжение меры}
+
+\begin{Definition}{}{внешняя-мера}
+	Пусть $\mathcal A$ --- полукольцо на $X$, а $\mu$ --- мера на $\mathcal A$.
+	Для последовательности $\Delta=(a_j)_{j\in\NN}$ множеств из $\mathcal A$
+	положим $\rho(\Delta)=\sum_{j=1}^\infty \mu(a_j)$.
+	\textbf{Внешней мерой}, порождённой $\mu$, называется функция
+	$\mu^* \colon 2^X \to [0,+\infty]$, заданная формулой
+	\[
+		\mu^*(B) = \inf\left\{\rho(\Delta) \,\middle|\,
+		                       B \subseteq \bigcup_{j=1}^\infty a_j\right\}.
+	\]
+	Инфимум берётся по всем таким последовательностям
+	$\Delta=(a_j)_{j\in\NN}$. Полагаем $\inf\varnothing=+\infty$.
+\end{Definition}
+
+\begin{Example}{}{внешняя-считающая-мера}
+	Пусть $\mathcal A$ --- семейство конечных подмножеств $X$, а $\mu$ ---
+	считающая мера на $\mathcal A$. Тогда
+	\[
+		\mu^*(B) =
+		\begin{cases}
+			\operatorname{card}(B), & B \text{ конечно}, \\
+			+\infty, & B \text{ бесконечно}.
+		\end{cases}
+	\]
+\end{Example}
+
+\subsubsection*{Свойства внешней меры}
+
+\begin{Statement}{}{неотрицательность-внешней-меры}
+	Для любого $B \subseteq X$ выполнено $\mu^*(B) \geqslant 0$.
+	Для любого $a \in \mathcal A$ выполнено $\mu^*(a) \leqslant \mu(a)$.
+\end{Statement}
+
+\begin{Statement}{}{счётная-полуаддитивность}
+	Для любой последовательности подмножеств $B_j \subseteq X$
+	\[
+		\mu^*\left(\bigcup_{j=1}^\infty B_j\right)
+		\leqslant \sum_{j=1}^\infty \mu^*(B_j).
+	\]
+\end{Statement}
+
+\begin{proof}
+	Достаточно рассмотреть случай, когда $\sum_{j=1}^\infty \mu^*(B_j)$
+	конечна. Зафиксируем $\eps>0$. Для каждого $j$ выберем покрытие
+	$(a_i^j)_{i\in\NN}$ множества $B_j$ элементами $\mathcal A$ так, что
+	\[
+		\sum_{i=1}^\infty \mu(a_i^j) \leqslant \mu^*(B_j)+\frac{\eps}{2^j}.
+	\]
+	Все $a_i^j$ вместе образуют счётное покрытие $\bigcup_{j=1}^\infty B_j$.
+	Следовательно,
+	\[
+		\mu^*\left(\bigcup_{j=1}^\infty B_j\right)
+		\leqslant \sum_{j=1}^\infty \sum_{i=1}^\infty \mu(a_i^j)
+		\leqslant \sum_{j=1}^\infty \mu^*(B_j)
+		+ \underbrace{\sum_{j=1}^\infty \frac{\eps}{2^j}}_{\eps}.
+	\]
+	Остаётся воспользоваться произвольностью $\eps$.
+\end{proof}
+
+\begin{Statement}{}{монотонность-внешней-меры}
+	Если $C \subseteq B \subseteq X$, то $\mu^*(C) \leqslant \mu^*(B)$.
+\end{Statement}
+
+\begin{proof}
+	Любое покрытие $B$ служит покрытием $C$.
+\end{proof}
+
+\begin{Example}{}{внешняя-мера-при-скачке}
+	Положим
+	\[
+		g(x) =
+		\begin{cases}
+			1, & x \geqslant 0, \\
+			0, & x < 0,
+		\end{cases}
+		\qquad
+		\ell_g(\langle a,b\rangle)=g(b)-g(a).
+	\]
+	Величина $\ell_g(\langle a,b\rangle)$ равна нулю, если $a \geqslant 0$
+	или $b<0$, и единице, если $a<0 \leqslant b$. Представим
+	\[
+		\RR = \left(\bigcup_{n=0}^\infty [n,n+1]\right)
+		      \cup \left(\bigcup_{k=1}^\infty \left(-k,-\frac{1}{k}\right)\right).
+	\]
+	Каждый промежуток покрытия имеет нулевую $\ell_g$, так что
+	$\ell_g^*(\RR)=0$. По монотонности $\ell_g^*(B)=0$ для любого $B\subseteq\RR$.
+\end{Example}
+
+\begin{Statement}{}{совпадение-внешней-меры}
+	Если $\mu$ счётно-аддитивна, то $\mu^*(a)=\mu(a)$ для всех
+	$a \in \mathcal A$, то есть $\mu^*$ продолжает $\mu$.
+\end{Statement}
+
+\begin{Lemma}{}{непересекающиеся-покрытия}
+	Пусть
+	\[
+		\bar\mu(B) = \inf\left\{\rho(\Delta) \,\middle|\,
+			\Delta = (a_j)_{j\in\NN},\quad a_j \in \mathcal A,\quad
+			B \subseteq \bigcup_{j=1}^\infty a_j,\quad
+			a_i \cap a_j = \varnothing \quad \text{при } i \ne j
+		\right\}.
+	\]
+	Тогда $\bar\mu(B)=\mu^*(B)$ для всех $B\subseteq X$.
+\end{Lemma}
+
+\begin{proof}
+	\textbf{Шаг 1 (исключение пересечений).} Неравенство
+	$\mu^*(B)\leqslant\bar\mu(B)$ следует из определения.
+	Пусть $\Delta=(a_i)_{i\in\NN}$ --- произвольное покрытие $B$.
+	Положим $e_1=a_1$ и $e_i=a_i\setminus(a_1\cup\ldots\cup a_{i-1})$
+	при $i\geqslant 2$. Множества $e_i$ попарно не пересекаются, и
+	$\bigcup_{i=1}^\infty e_i=\bigcup_{i=1}^\infty a_i\supseteq B$.
+
+	\medskip
+	\textbf{Шаг 2 (разбиение на элементы полукольца).} Каждое $e_i$
+	представимо как конечное объединение попарно непересекающихся
+	$c_j^i\in\mathcal A$, $j=1,\ldots,N_i$. Все $c_j^i$ вместе дают
+	попарно непересекающееся покрытие $\Delta_1$ множества $B$.
+	Так как $c_j^i\subseteq a_i$ и части при фиксированном $i$ не пересекаются,
+	\[
+		\rho(\Delta_1) = \sum_{i=1}^\infty
+			\underbrace{\sum_{j=1}^{N_i}\mu(c_j^i)}_{\leqslant\mu(a_i)}
+		\leqslant \sum_{i=1}^\infty \mu(a_i) = \rho(\Delta).
+	\]
+	Переходя к инфимуму по $\Delta$, получаем
+	$\bar\mu(B)\leqslant\mu^*(B)$.
+\end{proof}
+
+\begin{proof}[Доказательство утверждения~\ref{stmt:совпадение-внешней-меры}]
+	Достаточно доказать $\mu(a)\leqslant\mu^*(a)$ для $a\in\mathcal A$.
+	Пусть $(e_j)_{j\in\NN}$ --- покрытие $a$ попарно непересекающимися
+	элементами $\mathcal A$. Тогда $\bar e_j=e_j\cap a$ принадлежат $\mathcal A$,
+	попарно не пересекаются и в объединении дают $a$. По счётной аддитивности
+	и монотонности $\mu$
+	\[
+		\mu(a)=\sum_{j=1}^\infty\mu(\bar e_j)
+		      \leqslant\sum_{j=1}^\infty\mu(e_j).
+	\]
+	По лемме~\ref{lem:непересекающиеся-покрытия} инфимум правых частей
+	по таким покрытиям равен $\mu^*(a)$.
+\end{proof}
+
+\subsection{Предмера}
+
+\begin{Definition}{}{предмера}
+	\textbf{Предмерой} на множестве $X$ называется функция
+	$\gamma\colon 2^X\to[0,+\infty]$, обладающая следующими свойствами.
+	\begin{enumerate}
+		\item $\gamma(\varnothing)=0$.
+		\item Если $A\subseteq B$, то $\gamma(A)\leqslant\gamma(B)$.
+		\item Если $A,A_j\subseteq X$, $j\in\NN$, и
+			$A\subseteq\bigcup_{j=1}^\infty A_j$, то
+			$\gamma(A)\leqslant\sum_{j=1}^\infty\gamma(A_j)$.
+	\end{enumerate}
+\end{Definition}
+
+\newpage
+

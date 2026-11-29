@@ -1,0 +1,252 @@
+% !TEX root = ../math_analysis.tex
+% =================================================================
+%  sections/lecture02.tex
+%  Лекция 2. Свойства элементарного интеграла
+% =================================================================
+
+\part*{Лекция 2}
+
+\section{Свойства элементарного интеграла}
+
+\subsection{Корректность определения элементарного интеграла}
+
+\begin{Lemma}{}{независимость-от-представления}
+	Элементарный интеграл не зависит от представления простой функции.
+\end{Lemma}
+
+\begin{proof}
+	\textbf{Шаг 1 (общее разбиение).} Опустим слагаемые с нулевыми
+	коэффициентами, поскольку они не влияют на интеграл. Пусть
+	\[
+		f = \sum_{j=1}^{n}\alpha_j\chi_{a_j}
+		  = \sum_{k=1}^{m}\beta_k\chi_{b_k},
+		\qquad \alpha_j \ne 0,\quad \beta_k \ne 0.
+	\]
+	Множества $a_j,b_k \in \mathcal A$ попарно не пересекаются внутри каждого
+	представления. Рассмотрим
+	\[
+		A = \bigcup_{j=1}^{n} a_j = \bigcup_{k=1}^{m} b_k,
+		\qquad c_{jk} = a_j \cap b_k.
+	\]
+	\begin{enumerate}
+		\item Если $c_{jk} \ne \varnothing$, то $\alpha_j = \beta_k$.
+		\item $A = \bigcup_{j,k} c_{jk}$.
+		\item Множества $c_{jk}$ принадлежат $\mathcal A$ и попарно
+			не пересекаются.
+	\end{enumerate}
+
+	\medskip
+	\textbf{Шаг 2 (сравнение интегралов).}
+	\[
+		\begin{aligned}
+			I(f)
+			&= \sum_{j=1}^{n}\alpha_j\mu(a_j)
+			 = \sum_{j=1}^{n}\alpha_j\mu\left(\bigcup_{k=1}^{m}c_{jk}\right) \\
+			&= \sum_{k=1}^{m}\sum_{j=1}^{n}\alpha_j\mu(c_{jk})
+			 = \sum_{k=1}^{m}\sum_{j=1}^{n}\beta_k\mu(c_{jk}) \\
+			&= \sum_{k=1}^{m}\beta_k\mu\left(\bigcup_{j=1}^{n}c_{jk}\right)
+			 = \sum_{k=1}^{m}\beta_k\mu(b_k).
+		\end{aligned}
+	\]
+\end{proof}
+
+\begin{Statement}{}{неотрицательный-интеграл}
+	Если $f \geqslant 0$, то $I(f)$ существует и $I(f) \geqslant 0$.
+\end{Statement}
+
+\begin{Statement}{}{существование-интеграла}
+	Интеграл $I(f)$ существует тогда и только тогда, когда хотя бы один
+	из интегралов $I(f^+)$ и $I(f^-)$ конечен. При этом
+	\[
+		I(f) = I(f^+) - I(f^-).
+	\]
+\end{Statement}
+
+\begin{proof}
+	Напоминание:
+	\[
+		f^+(x) = \max\bigl(0,f(x)\bigr),\qquad
+		f^-(x) = \max\bigl(0,-f(x)\bigr),\qquad f = f^+ - f^-.
+	\]
+	Если $f = \sum_{j=1}^{n}\alpha_j\chi_{a_j}$, то
+	\[
+		f^+ = \sum_{j:\,\alpha_j>0}\alpha_j\chi_{a_j},\qquad
+		f^- = -\sum_{j:\,\alpha_j<0}\alpha_j\chi_{a_j}.
+	\]
+	Утверждение следует из определения элементарного интеграла.
+\end{proof}
+
+\subsection{Линейные комбинации простых функций}
+
+\begin{Statement}{}{разбиение-разности}
+	Если $a,b_1,\ldots,b_\ell \in \mathcal A$, то
+	\[
+		a \setminus (b_1 \cup \ldots \cup b_\ell) = c_1 \cup \ldots \cup c_m,
+	\]
+	где множества $c_j \in \mathcal A$ попарно не пересекаются.
+\end{Statement}
+
+\begin{proof}
+	Пусть $a \setminus b_1 = u_1 \cup \ldots \cup u_n$.
+	% TODO (сверить с лектором): между b_1 и b_2 в записи стоит разность.
+	\[
+		a \setminus (b_1 \cup b_2)
+		= (a \setminus b_1) \setminus b_2
+		= \underbrace{(u_1 \setminus b_2)}_{v_1 \cup \ldots \cup v_r}
+		\cup \ldots \cup \underbrace{(u_n \setminus b_2)}_{\ldots}.
+	\]
+\end{proof}
+
+\begin{Statement}{}{линейные-комбинации-простых-функций}
+	Линейная комбинация простых функций --- простая функция.
+\end{Statement}
+
+\begin{proof}
+	\textbf{Шаг 1 (умножение на число).} Если $f$ --- простая функция,
+	то $\alpha f$ --- простая функция.
+
+	\medskip
+	\textbf{Шаг 2 (сложение).} Достаточно рассмотреть
+	$f = \sum_{j=1}^{n}\alpha_j\chi_{a_j}$ и $g = \lambda\chi_b$,
+	где $a_j,b \in \mathcal A$. Разложим сумму по множествам
+	$a_j \setminus b$, $a_j \cap b$ и $b \setminus (a_1 \cup \ldots \cup a_n)$
+	\[
+		f+g = \sum_{j=1}^{n}\alpha_j\chi_{a_j \setminus b}
+		+ \sum_{j=1}^{n}(\alpha_j+\lambda)\chi_{a_j \cap b}
+		+ \lambda\chi_{b \setminus (a_1 \cup \ldots \cup a_n)}.
+	\]
+
+	Пусть
+	\[
+		a_j \setminus b = c_{1j} \cup \ldots \cup c_{kj}, \qquad
+		b \setminus (a_1 \cup \ldots \cup a_n) = b_1 \cup \ldots \cup b_m.
+	\]
+	Число частей в первом разбиении выравниваем пустыми множествами. Тогда
+	\[
+		f+g = \sum_{j=1}^{n}\sum_{\ell=1}^{k}\alpha_j\chi_{c_{\ell j}}
+		+ \sum_{j=1}^{n}(\alpha_j+\lambda)\chi_{a_j \cap b}
+		+ \sum_{s=1}^{m}\lambda\chi_{b_s}.
+	\]
+\end{proof}
+
+\subsection{Свойства интеграла неотрицательных функций}
+
+\begin{Statement}{}{аддитивность-неотрицательных}
+	Пусть $f$ и $g$ --- неотрицательные простые функции. Тогда
+	\begin{enumerate}
+		\item $I(\alpha f) = \alpha I(f)$ при $\alpha \geqslant 0$.
+		\item $I(f+g) = I(f) + I(g)$.
+	\end{enumerate}
+\end{Statement}
+
+\begin{proof}
+	\textbf{Шаг 1 (однородность).} Равенство следует из определения
+	элементарного интеграла.
+
+	\medskip
+	\textbf{Шаг 2 (аддитивность).} Достаточно рассмотреть $g = \lambda\chi_b$.
+	Далее применяем индукцию. С обозначениями из доказательства
+	утверждения~\ref{stmt:линейные-комбинации-простых-функций} получаем
+	\[
+		\begin{aligned}
+			I(f+g)
+			&= \sum_{j=1}^{n}\sum_{\ell=1}^{k}\alpha_j\mu(c_{\ell j})
+			 + \sum_{j=1}^{n}(\alpha_j+\lambda)\mu(a_j \cap b)
+			 + \sum_{s=1}^{m}\lambda\mu(b_s) \\
+			&= \sum_{j=1}^{n}\alpha_j\left(\sum_{\ell=1}^{k}\mu(c_{\ell j})+\mu(a_j \cap b)\right)
+			+ \lambda\left(\sum_{j=1}^{n}\mu(a_j \cap b)+\sum_{s=1}^{m}\mu(b_s)\right).
+		\end{aligned}
+	\]
+
+	\medskip
+	В первой сумме части образуют
+	множество $a_j$, а во второй --- множество $b$
+	\[
+		\left(\bigcup_{\ell=1}^{k}c_{\ell j}\right) \cup (a_j \cap b)
+		= (a_j \setminus b) \cup (a_j \cap b) = a_j,
+	\]
+	\[
+		\left(\bigcup_{j=1}^{n}(a_j \cap b)\right)
+		\cup \left(\bigcup_{s=1}^{m}b_s\right) = b.
+	\]
+	Следовательно,
+	\[
+		I(f+g) = \sum_{j=1}^{n}\alpha_j\mu(a_j) + \lambda\mu(b)
+		       = I(f)+I(g).
+	\]
+\end{proof}
+
+\subsection{Интеграл разности и суммы}
+
+\begin{Lemma}{}{интеграл-разности}
+	Пусть $f = g-h$, где $g,h \geqslant 0$. Если хотя бы одна из величин
+	$I(g)$ и $I(h)$ конечна, то $I(f)$ существует и
+	\[
+		I(f) = I(g) - I(h).
+	\]
+\end{Lemma}
+
+\begin{Lemma}{}{конечность-интеграла}
+	Пусть $0 \leqslant \vphi \leqslant \psi$, где $\vphi$ и $\psi$ ---
+	простые функции. Тогда
+	\[
+		I(\psi) < +\infty \quad\Longrightarrow\quad I(\vphi) < +\infty.
+	\]
+\end{Lemma}
+
+\begin{proof}[Доказательство леммы~\ref{lem:интеграл-разности}]
+	$f = f^+ - f^- = g-h \Rightarrow f^+ + h = g + f^-$. Все слагаемые неотрицательны, поэтому
+	\[
+		I(f^+) + I(h) = I(f^+ + h) = I(g + f^-) = I(g) + I(f^-).
+	\]
+	Пусть $I(g) < +\infty$.
+	Из $0 \leqslant f^+ \leqslant g$ по лемме~\ref{lem:конечность-интеграла}
+	следует, что $I(f^+) < +\infty$.
+
+	Получаем
+	\[
+		-I(g) + I(h) = -I(f^+) + I(f^-),
+		\qquad I(f) = I(g) - I(h).
+	\]
+\end{proof}
+
+\begin{proof}[Доказательство леммы~\ref{lem:конечность-интеграла}]
+	Пусть $I(\vphi) = +\infty$.
+	Тогда существует $e \in \mathcal A$ с $\mu(e) = +\infty$, для которого
+	\[
+		\vphi = \ldots + \alpha_e\chi_e,\qquad \alpha_e > 0.
+	\]
+	Запишем $\psi = \sum_{k=1}^{n}\alpha_k\chi_{a_k}$.
+	% TODO (сверить с лектором): в записи верхний предел суммы равен \infty.
+
+	Среди множеств $e \cap a_k$ есть множество бесконечной меры. На нём
+	$\alpha_k \geqslant \alpha_e > 0$. Следовательно, $I(\psi) = +\infty$.
+\end{proof}
+
+% TODO (сверить с лектором): в условии отсутствует «не», а в доказательстве
+% у обоих интегралов указан знак +\infty. Запись доказательства обрывается.
+\begin{Statement}{}{аддитивность-в-общем-случае}
+	\emph{Фрагмент записи.} Пусть $u,v$ --- простые функции, интегралы
+	$I(u)$ и $I(v)$ существуют.
+	В рукописи условие записано как «они являются бесконечностями разных
+	знаков». Далее записано равенство
+	\[
+		I(u+v) = I(u) + I(v).
+	\]
+\end{Statement}
+
+\begin{proof}[Начало доказательства]
+	\let\qedsymbol\relax
+	\[
+		u = \overset{I=+\infty}{u^+} - \overset{I<+\infty}{u^-},
+		\qquad
+		v = \overset{I=+\infty}{v^+} - \overset{I<+\infty}{v^-}.
+	\]
+	\[
+		u+v = (u^+ + v^+) - (u^- + v^-).
+	\]
+	На этом запись доказательства обрывается.
+\end{proof}
+
+\newpage
+

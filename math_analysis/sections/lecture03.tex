@@ -1,0 +1,438 @@
+% !TEX root = ../math_analysis.tex
+% =================================================================
+%  sections/lecture03.tex
+%  Лекция 3. Произведение мер. Счётная аддитивность. Сигма-алгебры
+% =================================================================
+
+\part*{Лекция 3}
+
+\section{Произведение мер. Счётная аддитивность. Сигма-алгебры}
+
+\subsection{Монотонность элементарного интеграла}
+
+\begin{Statement}{}{монотонность-интеграла}
+	Если $f \geqslant g$, функции $f,g$ простые и существуют $I(f)$ и $I(g)$,
+	то $I(f) \geqslant I(g)$.
+\end{Statement}
+
+\begin{proof}
+	Если $I(g)=-\infty$, неравенство выполнено. Пусть $I(g)>-\infty$.
+	Функция $f-g$ простая и неотрицательная, поэтому $I(f-g) \geqslant 0$.
+	По аддитивности
+	\[
+		I(f) = I(f-g) + I(g) \geqslant I(g).
+	\]
+\end{proof}
+
+\subsection{Произведение мер}
+
+\begin{Theorem}{}{мера-на-произведении}
+	Пусть $\mathcal A$ и $\mathcal B$ --- полукольца на множествах $X$ и~$Y$
+	соответственно, $\mu$ --- мера на $\mathcal A$, а $\nu$ --- мера
+	на $\mathcal B$. На полукольце
+	\[
+		\mathcal C = \{a \times b \mid a \in \mathcal A,\ b \in \mathcal B\}
+	\]
+	положим $\gamma(a \times b) = \mu(a)\nu(b)$. Тогда $\gamma$ ---
+	мера на $\mathcal C$.
+\end{Theorem}
+
+\begin{proof}
+	\textbf{Шаг 1 (индикаторы).} Разобьём $c = a \times b$
+	на попарно непересекающиеся прямоугольники $c_j = a_j \times b_j$
+	из $\mathcal C$, где $j=1,\ldots,n$. Тогда
+	\[
+		\chi_c(x,y) = \sum_{j=1}^n \chi_{c_j}(x,y)
+		\quad\Longrightarrow\quad
+		\chi_a(x)\chi_b(y) = \sum_{j=1}^n \chi_{a_j}(x)\chi_{b_j}(y).
+	\]
+
+	\medskip
+	\textbf{Шаг 2 (интегрирование по $y$).} Зафиксируем $x \in X$.
+	Числа $\chi_a(x)$ и $\chi_{a_j}(x)$ постоянны при интегрировании по~$y$.
+	По однородности и аддитивности элементарного интеграла
+	\[
+		\chi_a(x)\nu(b) = \sum_{j=1}^n \chi_{a_j}(x)\nu(b_j).
+	\]
+
+	\medskip
+	\textbf{Шаг 3 (интегрирование по $x$).} Теперь $\nu(b)$ и $\nu(b_j)$
+	постоянны при интегрировании по~$x$. Применяем $I_\mu$ к обеим частям
+	равенства и получаем
+	\[
+		\underbrace{\mu(a)\nu(b)}_{\gamma(c)}
+		= \sum_{j=1}^n \underbrace{\mu(a_j)\nu(b_j)}_{\gamma(c_j)}.
+	\]
+	% TODO (сверить с лектором): во втором интегрировании коэффициенты
+	% \nu(b) и \nu(b_j) могут быть бесконечными.
+\end{proof}
+
+\begin{Corollary}{}{объём-параллелепипедов}
+	$n$-мерный объём $v_n$ является мерой на $n$-мерных параллелепипедах
+	со сторонами, параллельными координатным осям.
+\end{Corollary}
+
+\subsection{Оценки меры для конечных семейств}
+
+\begin{Lemma}{}{оценка-меры-покрытия}
+	Пусть $\mu$ --- мера на полукольце $\mathcal A$ и
+	$a,a_1,\ldots,a_n \in \mathcal A$. Если
+	$a \subseteq \bigcup_{j=1}^n a_j$, то
+	\[
+		\mu(a) \leqslant \sum_{j=1}^n \mu(a_j).
+	\]
+	Множества $a_j$ могут пересекаться, а их объединение может
+	не принадлежать $\mathcal A$.
+\end{Lemma}
+
+\begin{proof}
+	Из $\chi_a \leqslant \sum_{j=1}^n\chi_{a_j}$ по монотонности
+	и аддитивности элементарного интеграла следует
+	\[
+		\mu(a) = I(\chi_a) \leqslant \sum_{j=1}^n I(\chi_{a_j})
+		       = \sum_{j=1}^n \mu(a_j).
+	\]
+\end{proof}
+
+\begin{Lemma}{}{оценка-мер-частей}
+	Пусть $a,a_1,\ldots,a_n \in \mathcal A$, причём множества $a_j$ попарно
+	не пересекаются.
+
+	Если $\bigcup_{j=1}^n a_j \subseteq a$, то
+	\[
+		\sum_{j=1}^n \mu(a_j) \leqslant \mu(a).
+	\]
+\end{Lemma}
+
+\begin{proof}
+	Имеем $\sum_{j=1}^n \chi_{a_j} \leqslant \chi_a$.
+	Применяем монотонность и аддитивность элементарного интеграла.
+\end{proof}
+
+\subsection{Счётная аддитивность}
+
+\begin{Definition}{}{счётная-аддитивность}
+	Пусть $X$ --- множество, $\mathcal B$ --- система его подмножеств.
+	Функция $\mu \colon \mathcal B \to [0,+\infty]$ называется
+	\textbf{счётно-аддитивной}, если для каждого $b \in \mathcal B$
+	и попарно непересекающихся $b_1,b_2,\ldots \in \mathcal B$ выполнено
+	\[
+		b = \bigcup_{j=1}^\infty b_j
+		\quad\Longrightarrow\quad
+		\mu(b) = \sum_{j=1}^\infty \mu(b_j).
+	\]
+\end{Definition}
+
+\begin{Remark}{}{переход-к-конечной-аддитивности}
+	Счётно-аддитивная функция является мерой.
+	% TODO (сверить с лектором): здесь используется дополнение конечного
+	% семейства пустыми множествами нулевой меры.
+\end{Remark}
+
+\begin{Example}{}{примеры-счётной-аддитивности}
+	\begin{enumerate}
+		\item Длина на полукольце промежутков в $\RR$.
+		\item Система конечных подмножеств множества $X$, включая $\varnothing$.
+			% TODO (сверить с лектором): какая функция задана на этой системе.
+		\item Пусть $a_x \geqslant 0$ для всех $x \in X$.
+			Функция $\nu(b) = \sum_{x\in b} a_x$ на $2^X$ счётно-аддитивна
+			по теореме о расстановке скобок.
+	\end{enumerate}
+\end{Example}
+
+\begin{Example}{}{скачок-функции}
+	Для возрастающей функции $g$ величина
+	$\ell_g(\langle a,b\rangle) = g(b)-g(a)$ может нарушать счётную
+	аддитивность. Рассмотрим
+	\[
+		g(x) =
+		\begin{cases}
+			0, & x < 0, \\
+			1, & x \geqslant 0.
+		\end{cases}
+	\]
+	На рис.~\ref{fig:разбиение-перед-скачком} показано разбиение $I=(-1,0)$
+	на попарно непересекающиеся промежутки $I_j$, концы которых лежат
+	левее нуля. Поскольку $I = \bigcup_{j=1}^\infty I_j$, получаем
+	\[
+		\ell_g(I) = 1,
+		\qquad \sum_{j=1}^\infty \ell_g(I_j) = 0.
+	\]
+\end{Example}
+
+% =================================================================
+% РИСУНОК 1
+% =================================================================
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[x=1cm,y=1cm]
+		\draw[ax] (-0.6,0) -- (8,0);
+		\node[llbl,above] at (0,0) {$($};
+		\node[llbl,above] at (7,0) {$)$};
+		\node[lbl,below] at (0,0) {$-1$};
+		\node[lbl,below] at (7,0) {$0$};
+		\foreach \edge in {2.7,4.4,5.5,6.25}
+			\node[lbl,above,hlViolet] at (\edge,0) {$]($};
+		\node[slbl,above,hlViolet] at (6.75,0) {$\cdots$};
+	\end{tikzpicture}
+	\caption{Фиолетовые пары скобок отмечают границы соседних частей
+		разбиения, сгущающиеся к точке~$0$.}
+	\label{fig:разбиение-перед-скачком}
+\end{figure}
+
+\subsection{Регулярность}
+
+\begin{Definition}{}{регулярная-мера}
+	Пусть $U$ --- топологическое пространство, $\mathcal A$ --- полукольцо
+	его подмножеств и $\mu \colon \mathcal A \to [0,+\infty]$.
+	Функция $\mu$ называется \textbf{регулярной}, если для каждого
+	$a \in \mathcal A$ выполнены равенства
+	\[
+		\begin{aligned}
+			\mu(a) &= \sup \{\mu(K) \mid K \in \mathcal A,\ K \subseteq a,\
+			                    K \text{ компактен}\}, \\
+			\mu(a) &= \inf \{\mu(G) \mid G \in \mathcal A,\ G \supseteq a,\
+			                    G \text{ открыто}\}.
+		\end{aligned}
+	\]
+	% TODO (сверить с лектором): в рукописи условия помечены как
+	% «типа эквивалентные определения». В доказательстве используются оба.
+\end{Definition}
+
+\begin{Theorem}{Теорема Александрова}{теорема-александрова}
+	Если $\mu$ --- регулярная мера на полукольце $\mathcal A$ подмножеств
+	топологического пространства, то $\mu$ счётно-аддитивна.
+\end{Theorem}
+
+\begin{Corollary}{}{регулярность-длины-и-объёма}
+	\begin{enumerate}
+		\item Длина промежутков в $\RR$ регулярна. Приближение промежутка
+			изнутри и снаружи показано на рис.~\ref{fig:приближение-промежутка}.
+		\item Объём $v_n$ регулярен на параллелепипедах вида
+			$P = \langle a_1,b_1\rangle \times \ldots \times \langle a_n,b_n\rangle$.
+	\end{enumerate}
+\end{Corollary}
+
+% =================================================================
+% РИСУНОК 2
+% =================================================================
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[x=1cm,y=1cm]
+		\draw[ax] (-0.6,0) -- (8.6,0);
+		\foreach \coord/\bracket/\name in {
+			0/{(}/{a-\delta},1/{\langle}/{a},2/{[}/{a+\eps},
+			6/{]}/{b-\eps},7/{\rangle}/{b},8/{)}/{b+\delta}}
+		{
+			\node[llbl,above] at (\coord,0) {$\bracket$};
+			\node[slbl,below] at (\coord,0) {$\name$};
+		}
+		\foreach \start/\finish/\distance in {
+			0/1/\delta,1/2/\eps,6/7/\eps,7/8/\delta}
+			\draw[vecaux,<->] (\start,0.8)
+				-- node[slbl,above] {$\distance$} (\finish,0.8);
+	\end{tikzpicture}
+	\caption{Квадратные скобки обозначают компакт внутри промежутка,
+		а круглые скобки --- объемлющий открытый промежуток.}
+	\label{fig:приближение-промежутка}
+\end{figure}
+
+\subsubsection*{Стилтьесова длина}
+
+Переопределим $\ell_g$ с помощью односторонних пределов.
+
+\begin{Definition}{}{стилтьесова-длина}
+	Пусть $g \colon \langle a,b\rangle \to \RR$ монотонна. Пределы $g$
+	в концах исходного промежутка обозначим $g(a)$ и $g(b)$.
+	Для $\langle c,d\rangle \subseteq \langle a,b\rangle$
+	\textbf{стилтьесова длина} определяется формулами
+	\[
+		\begin{aligned}
+			\ell_g((c,d]) &= g(d+) - g(c+), \\
+			\ell_g([c,d)) &= g(d-) - g(c-), \\
+			\ell_g((c,d)) &= g(d-) - g(c+), \\
+			\ell_g([c,d]) &= g(d+) - g(c-).
+		\end{aligned}
+	\]
+	% TODO (сверить с лектором): в записи сказано «монотонна»;
+	% для неотрицательной длины требуется неубывание g.
+\end{Definition}
+
+\begin{Statement}{}{регулярность-стилтьесовой-длины}
+	Стилтьесова длина $\ell_g$ регулярна.
+\end{Statement}
+
+\begin{proof}
+	\begin{Addon}
+		Пусть $g$ не убывает, а $I$ --- непустой промежуток в области
+		определения $J = \langle a,b\rangle$. Открытость понимаем
+		относительно~$J$. На границе $J$ отсутствующие односторонние
+		пределы берём равными пределу изнутри $J$.
+
+		\medskip
+		\textbf{Шаг 1 (приближение изнутри).} Возьмём отрезки
+		$K_n \subseteq I$, приближая невключённые концы промежутка
+		изнутри и сохраняя включённые концы. Бесконечные концы
+		приближаем конечными. По формулам для $\ell_g$ и свойствам
+		односторонних пределов $\ell_g(K_n) \to \ell_g(I)$.
+		Из тех же формул и монотонности $g$ следует
+		$\ell_g(K) \leqslant \ell_g(I)$ для любого отрезка $K \subseteq I$.
+		Значит, супремум длин таких отрезков равен $\ell_g(I)$.
+
+		\medskip
+		\textbf{Шаг 2 (приближение снаружи).} Возьмём открытые в $J$
+		промежутки $G_n \supseteq I$. Невключённые концы и концы на
+		границе $J$ сохраняем, а остальные включённые концы приближаем
+		снаружи. Односторонние пределы дают
+		$\ell_g(G_n) \to \ell_g(I)$. Для любого открытого промежутка
+		$G \supseteq I$ выполнено $\ell_g(G) \geqslant \ell_g(I)$,
+		поэтому инфимум длин таких промежутков равен $\ell_g(I)$.
+		Для пустого промежутка обе формулы дают нуль. \qedhere
+	\end{Addon}
+\end{proof}
+
+На рис.~\ref{fig:приближение-стилтьесовой-длины} показано приближение
+промежутка $[c,d)$ отрезками $[c,d']$, где $d'<d$. При $d'\uparrow d$
+значение $g(d'+)$ стремится к $g(d-)$, поэтому
+\[
+	\ell_g([c,d']) = g(d'+) - g(c-)
+	\;\longrightarrow\; g(d-) - g(c-) = \ell_g([c,d)).
+\]
+% TODO (сверить с лектором): левые скобки у c в двух формулах неразборчивы;
+% записаны квадратные, поскольку в обеих формулах вычитается g(c-).
+
+% =================================================================
+% РИСУНОК 3
+% =================================================================
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[x=1.4cm,y=1.4cm]
+		\draw[ax] (-0.25,0) -- (5.2,0) node[lbl,below] {$x$};
+		\draw[ax] (0,-0.1) -- (0,3.05) node[lbl,above] {$g(x)$};
+		\draw[curveaux] (1.35,0) -- (1.35,1.45);
+		\draw[curveaux] (3.8,0) -- (3.8,2.55);
+		\draw[curve] (0.35,0.4) to[out=8,in=200] (1.35,0.85);
+		\draw[curve] (1.35,1.38) to[out=12,in=196] (3.8,1.92);
+		\draw[curve] (3.8,2.48) to[out=14,in=196] (4.8,2.78);
+		\node[lbl,below] at (1.35,0) {$c$};
+		\node[lbl,below] at (3.8,0) {$d$};
+		\node[llbl,above] at (3.15,0) {$]$};
+		\node[lbl,below] at (3.15,0) {$d'$};
+		\node[pt,Blue] at (1.35,0.85) {};
+		\node[pt,Blue] at (3.8,2.48) {};
+		\node[pt,draw=Blue,fill=white] at (1.35,1.38) {};
+		\node[pt,draw=Blue,fill=white] at (3.8,1.92) {};
+	\end{tikzpicture}
+	\caption{График $g$ со скачками при $c$ и $d$. Правая скобка при $d'$
+		отмечает конец приближающего отрезка.}
+	\label{fig:приближение-стилтьесовой-длины}
+\end{figure}
+
+\begin{proof}[Доказательство теоремы~\ref{thm:теорема-александрова}]
+	Пусть $a = \bigcup_{j=1}^\infty a_j$, где $a,a_j \in \mathcal A$
+	и множества $a_j$ попарно не пересекаются.
+
+	\medskip
+	\textbf{Шаг 1 (оценка снизу).} По лемме~\ref{lem:оценка-мер-частей}
+	для каждого $N$ имеем $\sum_{j=1}^N \mu(a_j) \leqslant \mu(a)$.
+	Переходя к пределу, получаем
+	\[
+		\sum_{j=1}^\infty \mu(a_j) \leqslant \mu(a).
+	\]
+
+	\medskip
+	\textbf{Шаг 2 (оценка сверху).} Пусть $\mu(a)>0$ и $\mu(a_j)<+\infty$
+	для всех~$j$. Возьмём $0<C<\mu(a)$ и $\eps>0$. По регулярности
+	существует компакт $K \in \mathcal A$ такой, что $K \subseteq a$
+	и $\mu(K)>C$, и для каждого $j$ найдётся открытое множество
+	$G_j \in \mathcal A$ такое, что
+	\[
+		G_j \supseteq a_j,\qquad
+		\mu(G_j) \leqslant \mu(a_j) + \frac{\eps}{2^j}.
+	\]
+	Множества $G_j$ покрывают $K$. По компактности существует $N$ такое,
+	что $K \subseteq \bigcup_{j=1}^N G_j$. По лемме~\ref{lem:оценка-меры-покрытия}
+	\[
+		C < \mu(K) \leqslant \sum_{j=1}^N \mu(G_j)
+		\leqslant \sum_{j=1}^\infty \mu(G_j) 
+		\leqslant \sum_{j=1}^\infty \mu(a_j) + \eps \sum_{j=1}^\infty \frac{1}{2^j}
+		= \sum_{j=1}^\infty \mu(a_j) + \eps.
+	\]
+	Так как $C$ и $\eps$ произвольны, $\mu(a) \leqslant
+	\sum_{j=1}^\infty \mu(a_j)$.
+\end{proof}
+
+\subsection{Кольца, алгебры и \texorpdfstring{$\sigma$}{σ}-алгебры}
+
+\subsubsection*{Напоминание}
+
+\begin{Definition}{}{напоминание-о-кольце}
+	Пусть $U$ --- множество. Система $\mathcal A \subseteq 2^U$ называется
+	\textbf{кольцом}, если для любых $a,b \in \mathcal A$
+	\[
+		a \cup b \in \mathcal A,\qquad
+		a \cap b \in \mathcal A,\qquad
+		a \setminus b \in \mathcal A.
+	\]
+\end{Definition}
+
+\begin{Definition}{}{напоминание-об-алгебре}
+	Кольцо $\mathcal A \subseteq 2^U$ называется \textbf{алгеброй},
+	если $U \in \mathcal A$. Тогда для любого $a \in \mathcal A$
+	его дополнение $a^c = U \setminus a$ также принадлежит $\mathcal A$.
+\end{Definition}
+
+\begin{Definition}{}{сигма-алгебра}
+	Алгебра $\mathcal A$ на $U$ называется \textbf{$\sigma$-алгеброй},
+	если для любых $a_1,a_2,\ldots \in \mathcal A$
+	\[
+		\bigcup_{j=1}^\infty a_j \in \mathcal A
+		\qquad\text{и}\qquad
+		\bigcap_{j=1}^\infty a_j \in \mathcal A.
+	\]
+\end{Definition}
+
+\begin{Lemma}{}{пересечение-сигма-алгебр}
+	Любое пересечение $\sigma$-алгебр на одном множестве
+	является $\sigma$-алгеброй.
+\end{Lemma}
+
+\begin{proof}
+	Пусть $\mathcal A = \bigcap_{\gamma\in\Gamma} \mathcal A_\gamma$,
+	где каждое $\mathcal A_\gamma$ --- $\sigma$-алгебра на~$U$.
+	Если $a_1,a_2,\ldots \in \mathcal A$, то все $a_j$ принадлежат
+	каждой $\mathcal A_\gamma$. Поэтому $\bigcup_{j=1}^\infty a_j$
+	принадлежит каждой $\mathcal A_\gamma$, а значит, и $\mathcal A$.
+	Для остальных операций рассуждение аналогично.
+\end{proof}
+
+\begin{Corollary}{}{порождённая-сигма-алгебра}
+	Для любого семейства $\mathcal B \subseteq 2^U$ существует минимальная
+	$\sigma$-алгебра $\sigma(\mathcal B)$, содержащая $\mathcal B$.
+	Иными словами, $\sigma(\mathcal B) \subseteq \mathcal A$ для любой
+	$\sigma$-алгебры $\mathcal A$, содержащей $\mathcal B$.
+\end{Corollary}
+
+\begin{proof}
+	Семейство таких $\sigma$-алгебр непусто, поскольку содержит $2^U$.
+	По лемме~\ref{lem:пересечение-сигма-алгебр} их пересечение
+	\[
+		\sigma(\mathcal B) =
+		\bigcap\{\mathcal A \subseteq 2^U \mid
+		          \mathcal A \text{ --- } \sigma\text{-алгебра},\
+		          \mathcal B \subseteq \mathcal A\}
+	\]
+	является искомой $\sigma$-алгеброй.
+	% TODO (сверить с лектором): под знаком пересечения записано «алгебры».
+\end{proof}
+
+\begin{Theorem}{}{продолжение-меры-на-сигма-алгебру}
+	Пусть $\mathcal B$ --- полукольцо подмножеств $X$, а $\mu$ ---
+	счётно-аддитивная мера на $\mathcal B$. Тогда $\mu$ продолжается
+	до счётно-аддитивной меры на $\sigma(\mathcal B)$. При дополнительных
+	условиях продолжение единственно.
+	% TODO (сверить с лектором): условия единственности не уточнены.
+\end{Theorem}
+
+\newpage
+
