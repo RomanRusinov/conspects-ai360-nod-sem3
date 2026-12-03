@@ -209,9 +209,15 @@
 	положим $\rho(\Delta)=\sum_{j=1}^\infty \mu(a_j)$.
 	\textbf{Внешней мерой}, порождённой $\mu$, называется функция
 	$\mu^* \colon 2^X \to [0,+\infty]$, заданная формулой
+	% \[
+	% 	\mu^*(B) = \inf\left\{\rho(\Delta) \,\middle|\,
+	% 		B \subseteq \bigcup_{j=1}^\infty a_j\right\}.
+	% \]
 	\[
 		\mu^*(B) = \inf\left\{\rho(\Delta) \,\middle|\,
-		                       B \subseteq \bigcup_{j=1}^\infty a_j\right\}.
+			\Delta = (a_j)_{j\in\NN},\quad a_j \in \mathcal A,\quad
+			B \subseteq \bigcup_{j=1}^\infty a_j
+		\right\}.
 	\]
 	Инфимум берётся по всем таким последовательностям
 	$\Delta=(a_j)_{j\in\NN}$. Полагаем $\inf\varnothing=+\infty$.
@@ -233,6 +239,9 @@
 
 \begin{Statement}{}{неотрицательность-внешней-меры}
 	Для любого $B \subseteq X$ выполнено $\mu^*(B) \geqslant 0$.
+\end{Statement}
+
+\begin{Statement}{}{оценка-внешней-меры}
 	Для любого $a \in \mathcal A$ выполнено $\mu^*(a) \leqslant \mu(a)$.
 \end{Statement}
 
