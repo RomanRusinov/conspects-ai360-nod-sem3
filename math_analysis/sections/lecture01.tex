@@ -476,7 +476,7 @@
 		\item По индукции: параллелепипеды
 			$\langle a_1,b_1\rangle \times \ldots \times \langle a_n,b_n\rangle$
 			образуют полукольцо в $\RR^n$.
-		\item Произведение полуколец --- полукольцо, но, вообще говоря,
+		\item Произведение колец --- полукольцо, но, вообще говоря,
 			не кольцо.
 	\end{enumerate}
 \end{Corollary}
@@ -603,21 +603,21 @@
 	Пусть $\mathcal{A}$ --- полукольцо на $X$. Функция $f : X \to \RR$
 	называется \textbf{простой функцией}, если
 	\[
-		f = \sum_{i=1}^{n} d_i\, \chi_{a_i},
+		f = \sum_{i=1}^{n} \alpha_i\, \chi_{a_i},
 	\]
 	где $a_i \in \mathcal{A}$ и $a_i \cap a_j = \varnothing$ при $i \neq j$.
 \end{Definition}
 
 \begin{Definition}{}{элементарный-интеграл}
 	\textbf{Элементарным интегралом} простой функции
-	$f = \sum_{i=1}^{n} d_i \chi_{a_i}$ по мере $\mu$ называется
+	$f = \sum_{i=1}^{n} \alpha_i \chi_{a_i}$ по мере $\mu$ называется
 	\[
-		I(f) = \sum_{i=1}^{n} d_i\, \mu(a_i).
+		I(f) = \sum_{i=1}^{n} \alpha_i\, \mu(a_i).
 	\]
 \end{Definition}
 
 \begin{Remark}{}{интеграл-бесконечности}
-	Считаем, что в сумме $\sum d_i \mu(a_i)$ не встречаются бесконечности
+	Считаем, что в сумме $\sum \alpha_i \mu(a_i)$ не встречаются бесконечности
 	разных знаков --- иначе значение $I(f)$ не определено. Соглашение
 	$0\cdot(\pm\infty) = 0$ при этом позволяет писать нулевой коэффициент
 	при множестве бесконечной меры.
@@ -646,10 +646,10 @@
 			\foreach \x in {0.4, 1.5, 2.4, 3.0, 4.0, 5.1}
 				\draw[curveaux, black!30, thin] (\x,0) -- (\x,-1.55);
 
-			\node[slbl] at (0.95,0.75) {$d_1\mu(a_1)$};
-			\node[slbl] at (1.95,0.35) {$d_2\mu(a_2)$};
-			\node[slbl] at (3.5,-0.55) {$d_3\mu(a_3)$};
-			\node[slbl] at (4.55,1.0)  {$d_4\mu(a_4)$};
+			\node[slbl] at (0.95,0.75) {$\alpha_1\mu(a_1)$};
+			\node[slbl] at (1.95,0.35) {$\alpha_2\mu(a_2)$};
+			\node[slbl] at (3.5,-0.55) {$\alpha_3\mu(a_3)$};
+			\node[slbl] at (4.55,1.0)  {$\alpha_4\mu(a_4)$};
 
 			\foreach \l/\r/\lab in {0.4/1.5/a_1, 1.5/2.4/a_2, 3.0/4.0/a_3, 4.0/5.1/a_4}
 				\draw[decorate, decoration={brace, mirror, amplitude=4pt}, black!55]
@@ -657,8 +657,8 @@
 
 			\node[slbl] at (2.7,0.75) {$f = 0$};
 		\end{tikzpicture}
-		\caption{Для простой функции $f = \sum_{i=1}^{4} d_i \chi_{a_i}$
-			каждое слагаемое $d_i \mu(a_i)$ в элементарном интеграле --- это
+		\caption{Для простой функции $f = \sum_{i=1}^{4} \alpha_i \chi_{a_i}$
+			каждое слагаемое $\alpha_i \mu(a_i)$ в элементарном интеграле --- это
 			«площадь со знаком» соответствующей ступени; вне
 			$a_1 \sqcup \ldots \sqcup a_4$ функция равна нулю и во вклад
 			не входит. Множества $a_i$ попарно не пересекаются.}
@@ -669,7 +669,7 @@
 \begin{Statement}{}{свойства-интеграла}
 	\begin{enumerate}
 		\item Определение корректно: значение $I(f)$ не зависит от
-			представления $f$ в виде $\sum d_i \chi_{a_i}$.
+			представления $f$ в виде $\sum \alpha_i \chi_{a_i}$.
 		\item Монотонность: если $f \geqslant g$ --- простые функции, то
 			$I(f) \geqslant I(g)$.
 		\item Аддитивность: $I(f+g) = I(f) + I(g)$.
