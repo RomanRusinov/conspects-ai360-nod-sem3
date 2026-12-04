@@ -1,0 +1,272 @@
+% !TEX root = ../math_analysis.tex
+% =================================================================
+%  sections/lecture06.tex
+%  Лекция 6. Измеримые множества. Единственность продолжения
+% =================================================================
+
+\part*{Лекция 6}
+
+\section{Измеримые множества. Единственность продолжения}
+
+% TODO (сверить с лектором): последняя часть заголовка читается как
+% «простота ненулевых множеств».
+
+\subsection{Множества нулевой меры}
+
+\begin{Statement}{}{измеримость-множеств-нулевой-меры}
+	Пусть $\nu$ --- предмера на $X$. Если $\nu(E)=0$, то $E$
+	и все его подмножества $\nu$-измеримы.
+\end{Statement}
+
+\begin{proof}
+	Зафиксируем $F \subseteq X$. Требуется доказать равенство
+	\[
+		\nu(F) = \nu(F \cap E) + \nu(F \setminus E).
+	\]
+
+	\medskip
+	\textbf{Шаг 1 (полуаддитивность).} По счётной полуаддитивности
+	$\nu(F) \leqslant \nu(F \cap E) + \nu(F \setminus E)$.
+
+	\medskip
+	\textbf{Шаг 2 (монотонность).} Имеем $\nu(F \cap E)=0$,
+	поскольку $F \cap E \subseteq E$ и $\nu(E)=0$. Кроме того,
+	$\nu(F \setminus E) \leqslant \nu(F)$. Это даёт обратное
+	неравенство. У любого подмножества $E$ предмера также равна нулю,
+	поэтому к нему применимо то же рассуждение.
+\end{proof}
+
+\subsection{Сигма-множества}
+
+Пусть $\mathcal A$ --- полукольцо в $X$, а $\mu$ --- счётно-аддитивная
+мера на $\mathcal A$. Далее меры считаем счётно-аддитивными. Обозначим
+через $\Sigma$ $\sigma$-алгебру $\mu^*$-измеримых множеств, а через
+$\widetilde\mu = \left.\mu^*\right|_\Sigma$ --- стандартное продолжение.
+
+\begin{Definition}{}{сигма-множество}
+	Множество $A$ называется \textbf{$\sigma$-множеством}, если существует
+	последовательность $(a_n)_{n\in\NN}$ элементов $\mathcal A$ такая, что
+	\[
+		A = \bigcup_{n=1}^{\infty} a_n.
+	\]
+	В частности, $A \in \sigma(\mathcal A) \subseteq \Sigma$.
+\end{Definition}
+
+\begin{Statement}{}{разбиение-сигма-множества}
+	В определении $\sigma$-множества множества $a_n$ можно выбирать
+	попарно непересекающимися.
+\end{Statement}
+
+\begin{proof}
+	Пусть $A = \bigcup_{n=1}^{\infty} a_n$. Положим
+	\[
+		\bar a_1 = a_1, \qquad
+		\bar a_n = a_n \setminus (a_1 \cup \ldots \cup a_{n-1}),
+		\qquad n \geqslant 2.
+	\]
+	Множества $\bar a_n$ попарно не пересекаются и в объединении дают $A$.
+	По свойству полукольца каждое $\bar a_n$ разбивается на конечное число
+	попарно непересекающихся множеств из $\mathcal A$.
+	Все части вместе образуют требуемое разбиение.
+\end{proof}
+
+\begin{Statement}{}{пересечение-сигма-множеств}
+	Пересечение двух $\sigma$-множеств является $\sigma$-множеством.
+	То же верно для любого конечного числа $\sigma$-множеств.
+\end{Statement}
+
+\begin{proof}
+	Пусть $A = \bigcup_{n=1}^{\infty} a_n$ и $B = \bigcup_{k=1}^{\infty} b_k$,
+	где $a_n,b_k \in \mathcal A$. По дистрибутивности
+	\[
+		A \cap B = \bigcup_{n,k \in \NN} (a_n \cap b_k),
+		\qquad a_n \cap b_k \in \mathcal A.
+	\]
+	Объединение счётно. Для конечного семейства применяем индукцию.
+\end{proof}
+
+\subsection{Приближение измеримых множеств}
+
+\begin{Proposition}{}{приближение-множества-конечной-меры}
+	Пусть $C \in \Sigma$ и $\widetilde\mu(C) < +\infty$. Тогда
+	\[
+		C = \left(\bigcap_{j=1}^{\infty} A_j\right) \setminus D,
+	\]
+	где $A_j$ --- $\sigma$-множества конечной меры,
+	$A_1 \supseteq A_2 \supseteq \ldots$, а $D \in \Sigma$
+	и $\widetilde\mu(D)=0$. При этом
+	\[
+		\widetilde\mu(C) = \lim_{j\to\infty} \widetilde\mu(A_j).
+	\]
+\end{Proposition}
+
+\begin{Lemma}{}{покрытие-сигма-множеством}
+	Пусть $C \in \Sigma$ и $\widetilde\mu(C) < +\infty$. Для любого
+	$\eps>0$ существует $\sigma$-множество $F \supseteq C$ такое, что
+	$\widetilde\mu(F) \leqslant \widetilde\mu(C) + \eps$.
+\end{Lemma}
+
+\begin{proof}
+	Имеем $\widetilde\mu(C)=\mu^*(C)<+\infty$. По определению внешней меры
+	для любого $j\in\NN$ существует покрытие $C$ множествами
+	$a_n^j \in \mathcal A$ такое, что
+	\[
+		\sum_{n=1}^{\infty} \mu(a_n^j)
+		\leqslant \mu^*(C) + \frac{1}{j}.
+	\]
+	Положим $A_j^0 = \bigcup_{n=1}^{\infty} a_n^j$. Тогда
+	\[
+		\widetilde\mu(C) \leqslant \widetilde\mu(A_j^0)
+		\leqslant \sum_{n=1}^{\infty} \mu(a_n^j)
+		\leqslant \widetilde\mu(C) + \frac{1}{j}.
+	\]
+	Выбирая $j$ с $1/j \leqslant \eps$, берём $F=A_j^0$.
+\end{proof}
+
+\begin{proof}[Доказательство предложения~\ref{prop:приближение-множества-конечной-меры}]
+	По лемме~\ref{lem:покрытие-сигма-множеством} для каждого $j$ выберем
+	$\sigma$-множество $A_j^0 \supseteq C$ с
+	$\widetilde\mu(A_j^0) \leqslant \widetilde\mu(C) + 1/j$.
+	Положим $A_j = \bigcap_{k=1}^j A_k^0$. Это убывающая последовательность
+	$\sigma$-множеств, содержащих $C$, и
+	\[
+		\widetilde\mu(C) \leqslant \widetilde\mu(A_j)
+		\leqslant \widetilde\mu(A_j^0)
+		\leqslant \widetilde\mu(C) + \frac{1}{j}.
+	\]
+	Для $\bar C = \bigcap_{j=1}^{\infty} A_j$ по непрерывности меры сверху
+	\[
+		\widetilde\mu(\bar C)
+		= \lim_{j\to\infty} \widetilde\mu(A_j) = \widetilde\mu(C).
+	\]
+	Поэтому $D = \bar C \setminus C$ измеримо и имеет меру ноль.
+\end{proof}
+
+\begin{Definition}{}{дельта-сигма-множество}
+	Множество $V \subseteq X$ называется \textbf{$\delta\sigma$-множеством},
+	если $V$ является пересечением убывающей последовательности
+	$\sigma$-множеств конечной меры.
+\end{Definition}
+
+\begin{Corollary}{}{покрытие-дельта-сигма-множеством}
+	Для любого $C \in \Sigma$ конечной меры существует
+	$\delta\sigma$-множество $\widetilde C \supseteq C$ такое, что
+	$\widetilde\mu(\widetilde C \setminus C)=0$.
+
+	В частности, если $\mu^*(D)=0$, то $D \in \Sigma$ и существует
+	$\delta\sigma$-множество $\bar D \supseteq D$ с $\widetilde\mu(\bar D)=0$.
+\end{Corollary}
+
+\subsection{Сигма-конечность}
+
+Для множества бесконечной меры вывод о $\delta\sigma$-надмножестве
+конечной меры уже неприменим. Пример даёт считающая мера.
+У меры Лебега $\lambda_n(\RR^n)=+\infty$, но всё пространство
+можно покрыть множествами конечной меры.
+
+\begin{Definition}{}{сигма-конечное-множество}
+	Пусть $\nu$ --- счётно-аддитивная мера на $\sigma$-алгебре $\mathcal C$
+	подмножеств $X$. Множество $E \in \mathcal C$ называется
+	\textbf{$\sigma$-конечным}, если существуют $E_n \in \mathcal C$
+	такие, что
+	\[
+		E = \bigcup_{n=1}^{\infty} E_n,
+		\qquad \nu(E_n) < +\infty \quad \text{для всех } n \in \NN.
+	\]
+\end{Definition}
+
+\begin{Definition}{}{сигма-конечная-мера}
+	Мера $\nu$ называется \textbf{$\sigma$-конечной}, если пространство
+	$X$ $\sigma$-конечно.
+\end{Definition}
+
+\begin{Statement}{}{сигма-конечность-меры-лебега}
+	Мера Лебега в $\RR^n$ $\sigma$-конечна. Пространство можно покрыть
+	возрастающей последовательностью конечных параллелепипедов.
+\end{Statement}
+
+\begin{Lemma}{}{покрытия-сигма-конечного-множества}
+	Пусть $E$ --- $\sigma$-конечное множество. Тогда
+	\begin{enumerate}
+		\item $E = \bigcup_{n=1}^{\infty} F_n$, где $F_n \in \mathcal C$,
+			$F_1 \subseteq F_2 \subseteq \ldots$ и $\nu(F_n)<+\infty$.
+		\item $E = \bigcup_{n=1}^{\infty} G_n$, где $G_n \in \mathcal C$,
+			множества $G_n$ попарно не пересекаются и $\nu(G_n)<+\infty$.
+	\end{enumerate}
+\end{Lemma}
+
+\begin{proof}
+	\textbf{Шаг 1 (возрастающее покрытие).} Пусть
+	$E = \bigcup_{n=1}^{\infty} E_n$, где $\nu(E_n)<+\infty$. Положим
+	$F_n = E_1 \cup \ldots \cup E_n$. Тогда
+	\[
+		\nu(F_n) \leqslant \sum_{j=1}^n \nu(E_j) < +\infty.
+	\]
+	% TODO (сверить с лектором): верхний предел суммы на стыке листов
+	% читается неуверенно.
+
+	\medskip
+	\textbf{Шаг 2 (попарно непересекающиеся части).} Положим $G_1=E_1$ и
+	\[
+		G_n = E_n \setminus (G_1 \cup \ldots \cup G_{n-1}),
+		\qquad n \geqslant 2.
+	\]
+	Множества $G_n$ измеримы, попарно не пересекаются и покрывают $E$.
+	Из $G_n \subseteq E_n$ следует $\nu(G_n)<+\infty$.
+\end{proof}
+
+\subsection{Совпадение продолжений на множествах конечной меры}
+
+% TODO (сверить с лектором): в записи эта лемма отмечена как временная;
+% её замена в транскрипции отсутствует.
+\begin{Lemma}{}{совпадение-продолжений-на-конечной-мере}
+	Пусть $\widetilde\mu$ --- стандартное продолжение счётно-аддитивной
+	меры $\mu$ с полукольца $\mathcal A$, а $\Sigma$ --- $\sigma$-алгебра
+	$\mu^*$-измеримых множеств. Пусть $\Sigma_1$ --- $\sigma$-алгебра,
+	$\mathcal A \subseteq \Sigma_1 \subseteq \Sigma$, а $\nu$ ---
+	счётно-аддитивная мера на $\Sigma_1$, совпадающая с $\mu$
+	на $\mathcal A$.
+
+	Тогда $\nu(E)=\widetilde\mu(E)$ для всех $E \in \Sigma_1$,
+	для которых $\widetilde\mu(E)<+\infty$.
+\end{Lemma}
+
+\begin{proof}
+	\textbf{Шаг 1 (совпадение на $\sigma$-множествах).} Пусть $A$ ---
+	$\sigma$-множество. По утверждению~\ref{stmt:разбиение-сигма-множества}
+	представим $A = \bigcup_{j=1}^{\infty} a_j$, где $a_j \in \mathcal A$
+	попарно не пересекаются.
+	% TODO (сверить с лектором): в записи стоит a_i \cap a_j \ne \varnothing.
+	Тогда $A \in \Sigma_1$ и по счётной аддитивности
+	\[
+		\nu(A) = \sum_{j=1}^{\infty} \nu(a_j)
+		= \sum_{j=1}^{\infty} \mu(a_j) = \widetilde\mu(A).
+	\]
+
+	\medskip
+	\textbf{Шаг 2 (совпадение на $\delta\sigma$-множествах).}
+	Пусть $B = \bigcap_{j=1}^{\infty} A_j$ для убывающей последовательности
+	$\sigma$-множеств конечной меры. По предыдущему шагу $A_j \in \Sigma_1$,
+	поэтому $B \in \Sigma_1$. Так как $\nu(A_j)=\widetilde\mu(A_j)<+\infty$,
+	по непрерывности сверху
+	\[
+		\nu(B) = \lim_{j\to\infty} \nu(A_j)
+		= \lim_{j\to\infty} \widetilde\mu(A_j) = \widetilde\mu(B).
+	\]
+
+	\medskip
+	\textbf{Шаг 3 (множества конечной меры).} Пусть $E \in \Sigma_1$ и
+	$\widetilde\mu(E)<+\infty$. Выберем $\delta\sigma$-множество $\bar E$
+	такое, что $\bar E \supseteq E$ и $\widetilde\mu(\bar E \setminus E)=0$.
+	По предыдущему шагу $\bar E \in \Sigma_1$, поэтому
+	$\bar E \setminus E \in \Sigma_1$.
+	Существует $\delta\sigma$-множество $G \supseteq \bar E \setminus E$
+	с $\widetilde\mu(G)=0$. Тогда $\nu(G)=0$, и монотонность даёт
+	$\nu(\bar E \setminus E)=0$. Следовательно,
+	\[
+		\widetilde\mu(E)=\widetilde\mu(\bar E)=\nu(\bar E)=\nu(E).
+	\]
+\end{proof}
+
+\newpage
+
